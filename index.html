@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            margin: 0; 
+            padding: 15px; 
+            background: #f4f4f4; 
+        }
+        h1 { text-align: center; color: #007bff; }
+        input, select, button { 
+            padding: 12px; 
+            margin: 8px 0; 
+            width: 100%; 
+            max-width: 500px; 
+            border-radius: 8px; 
+            border: 1px solid #ccc; 
+            font-size: 16px;
+        }
+        button { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            font-weight: bold; 
+        }
+        button:hover { background: #0056b3; }
+        #reader { 
+            width: 100%; 
+            max-width: 400px; 
+            margin: 15px auto; 
+            border: 3px solid #007bff; 
+            border-radius: 12px; 
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: white; 
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            text-align: left; 
+        }
+        th { 
+            background: #007bff; 
+            color: white; 
+        }
+    </style>
+</head>
+<body>
+    <h1>📦 Controle de Estoque</h1>
+
+    <select id="operacao">
+        <option value="entrada">✅ Entrada de Produto</option>
+        <option value="saida">❌ Saída de Produto</option>
+    </select>
+
+    <input type="text" id="codigo" placeholder="Código do produto (escaneado)" readonly>
+    <input type="text" id="nome" placeholder="Nome do Produto">
+    <input type="number" id="quantidade" placeholder="Quantidade" value="1">
+
+    <button onclick="salvarMovimentacao()">💾 Salvar Movimentação</button>
+    <button onclick="iniciarScanner()">📷 Iniciar Câmera / Escanear</button>
+
+    <div id="reader"></div>
+
+    <h2>Movimentações Recentes</h2>
+    <table id="tabela">
+        <thead>
+            <tr>
+                <th>Data</th>
+                <th>Tipo</th>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Qtd</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="app.js"></script>
+</body>
+</html>
